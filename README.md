@@ -1,116 +1,113 @@
-# Phases of Compiler
+<div align="center">
 
-**Educational Compiler Pipeline Implementation**  
-A C++ demonstration of core compiler phases — lexical analysis, syntax validation, parse tree construction, and infix-to-postfix translation — built as a hands-on learning tool for understanding how source code transforms into intermediate representations.
+<img src="assets/compiler-phases-banner.svg" alt="Phases of Compiler — a C++ expression-processing pipeline" width="100%" />
 
-[![C++](https://img.shields.io/badge/C++-17-00599C.svg?logo=cplusplus&logoColor=white)](https://isocpp.org)
-[![GCC](https://img.shields.io/badge/Compiler-GCC-4B8BBE.svg?logo=gcc&logoColor=white)](https://gcc.gnu.org)
-[![Lexical Analysis](https://img.shields.io/badge/Phase-Lexer-2D3748.svg)](https://en.wikipedia.org/wiki/Lexical_analysis)
-[![Parsing](https://img.shields.io/badge/Phase-Parser-2D3748.svg)](https://en.wikipedia.org/wiki/Parsing)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+<br />
 
-## 🛠 Tech Stack
+[![Watch the demo](https://img.shields.io/badge/WATCH_THE_DEMO-Compiler_phases-476C9B?style=for-the-badge&logo=youtube&logoColor=white)](https://raw.githubusercontent.com/atandritC/Project-Demos/main/Compiler.gif)
 
-**Core Language & Build**
-- C++17 — Modern syntax with STL containers, smart pointers, and range-based loops
-- GCC/g++ — Native compilation with no external dependencies or build systems
-- Modular architecture — Separated `lexical_analyzer.cpp`, `syntax_analyzer.cpp`, and `compiler.cpp` for clarity
+<br />
 
-**Compiler Phases Implemented**
-- **Lexical Analysis** — Tokenizer that scans input strings and classifies characters into tokens (identifiers, operators, literals, parentheses)
-- **Syntax Analysis** — Recursive-descent parser that validates expression grammar and constructs an in-memory parse tree
-- **Infix-to-Postfix Conversion** --Shunting-yard algorithm implementation for generating Reverse Polish Notation (RPN) output
+`C++` &nbsp; · &nbsp; `LEXICAL ANALYSIS` &nbsp; · &nbsp; `RECURSIVE-DESCENT PARSING` &nbsp; · &nbsp; `POSTFIX`
 
-**Data Structures & Algorithms**
-- `std::vector` and `std::string` — Dynamic token streams and expression handling
-- Stack-based evaluation — Core to both parsing and postfix conversion logic
-- Grammar rules — Simple arithmetic expression grammar: `E → E+T | T`, `T → T*F | F`, `F → (E) | id`
+</div>
 
-**User Interface**
-- Console-based CLI — Interactive terminal prompt for entering expressions and viewing phase-by-phase output
-- Structured output — Clear token lists, parse tree traces, and final postfix results for educational inspection
+<br />
 
-## ✨ Key Features
+> **The idea** &nbsp; Follow an expression as it moves through a small C++ compiler exercise: token output, recursive parsing, a generated parse-tree file, and an infix-to-postfix result.
 
-- **Three-Phase Pipeline** — End-to-end demonstration: tokenize → parse → convert, with optional phase-by-phase output
-- **Lexical Analyzer** — Robust tokenization supporting multi-digit numbers, variables, and standard arithmetic operators (`+`, `-`, `*`, `/`, `^`)
-- **Syntax Validator** — Detects malformed expressions (mismatched parentheses, invalid operator placement) with descriptive error messages
-- **Parse Tree Construction** — Builds and traverses an expression tree to visualize hierarchical operator precedence
-- **Infix-to-Postfix Engine** — Implements Dijkstra's Shunting-yard algorithm with operator precedence and associativity handling
-- **Educational Output** — Prints intermediate results after each phase to help learners trace compiler behavior
-- **Zero Dependencies** — Pure C++ standard library; compiles and runs on any platform with GCC or Clang
+## ◈ Explore
 
-## 📸 Demo
+<div align="center">
 
-![Compiler Phases](https://github.com/atandritC/Project-Demos/blob/main/Compiler.gif)
+| &nbsp;01&nbsp; **The pipeline** | &nbsp;02&nbsp; **Compiler flow** | &nbsp;03&nbsp; **Run locally** | &nbsp;04&nbsp; **Current scope** |
+|:---:|:---:|:---:|:---:|
+| [Implemented phases](#implemented-phases) | [How it works](#compiler-flow) | [Build and run](#run-locally) | [Limitations](#current-scope) |
 
-## 🏗 Architecture
+</div>
 
-- **Modular File Structure** — `lexical_analyzer.cpp` (tokenization), `syntax_analyzer.cpp` (parsing + tree), `compiler.cpp` (main driver + postfix)
-- **Token Stream Pipeline** — Input string → character scanner → token vector → parser → parse tree → postfix converter → output
-- **Grammar-Driven Parsing** — Recursive-descent functions (`parseExpression()`, `parseTerm()`, `parseFactor()`) mirror formal grammar rules
-- **Operator Precedence Table** — Hardcoded precedence/associativity map drives Shunting-yard stack decisions
-- **Error Propagation** — Early termination with context-rich messages when lexical or syntax errors are detected
-- **Stateless Design** — Each compilation run is independent; no global state or file I/O beyond stdin/stdout
+## Implemented phases
 
-## ⚙️ How to Run Locally
+This project is a compact, console-based demonstration of expression processing—not a compiler for a complete programming language. Its C++ source is split into a lexical analyzer, syntax analyzer, and a small driver program.
 
-No package managers, no CMake — just a C++ compiler and a terminal.
+- **Lexical analysis** scans characters and prints recognized operators, keywords, numbers, and identifier-like strings.
+- **Expression checking and parsing** checks a limited input form, then recursive-descent routines build an in-memory tree for arithmetic expressions and a few statement forms.
+- **Parse-tree output** writes the tree as Graphviz DOT text to `parse_tree.dot`.
+- **Infix-to-postfix conversion** applies operator precedence to produce a postfix string for the expression.
 
-```bash
-# Clone the repository
-git clone https://github.com/atandritC/Phases-of-Compiler.git
-cd Phases-of-Compiler
+The phases are exposed for learning and inspection. The current implementation has limitations described below, so treat it as an educational starting point rather than a production compiler or a general-purpose parser.
 
-# Compile all source files into a single executable
-g++ -std=c++17 -Wall -Wextra -o compiler compiler.cpp lexical_analyzer.cpp syntax_analyzer.cpp
+## Compiler flow
 
-# Run the compiler
-./compiler
-
-# When prompted, enter an arithmetic expression:
-# Example: a+b*c
+```mermaid
+flowchart LR
+  INPUT["Expression entered in console"] --> CHECK["Limited expression check"]
+  CHECK -->|"Accepted"| LEX["Lexical analyzer prints token categories"]
+  LEX --> PARSE["Recursive-descent parser builds a tree"]
+  PARSE --> DOT["Write parse_tree.dot"]
+  PARSE --> POSTFIX["Convert infix expression to postfix"]
+  DOT --> OUTPUT["Inspect generated tree description"]
+  POSTFIX --> OUTPUT2["Print postfix expression"]
+  CHECK -->|"Rejected"| ERROR["Print Invalid expression"]
 ```
 
-> 💡 **Supported Expressions**: Variables (a-z), integers, parentheses, and operators `+`, `-`, `*`, `/`, `^`.  
-> Example valid inputs: `a+b`, `(x+y)*z`, `3+4*2/(1-5)^2`
+The DOT file can be rendered with Graphviz if installed:
 
-> 🔧 **Compiler Flags**: Use `-O2` for optimized builds or `-g` for debugging symbols during development.
+```sh
+dot -Tsvg parse_tree.dot -o parse_tree.svg
+```
 
-## 🧠 Challenges Faced & Solutions
+## Run locally
 
-| Challenge | Solution |
+You need a C++ compiler with C++17 support, such as `g++` or `clang++`. The project uses only the standard library.
+
+```sh
+git clone https://github.com/atandritC/Phases-of-Compiler.git
+cd Phases-of-Compiler
+g++ -std=c++17 -Wall -Wextra -o compiler \
+  compiler.cpp lexical_analyzer.cpp syntax_analyzer.cpp
+./compiler
+```
+
+At the prompt, enter a short arithmetic expression such as:
+
+```text
+a+b*c
+```
+
+The program prints lexical classifications and the postfix expression, and creates `parse_tree.dot` in the current directory. The parser’s arithmetic precedence is `*` and `/` before `+` and `-`; although the postfix converter includes a precedence value for `^`, exponentiation is not part of the recursive-descent arithmetic grammar.
+
+## Project files
+
+| File | Role |
 |---|---|
-| Handling multi-character tokens (e.g., multi-digit numbers, multi-letter identifiers) | Implemented a lookahead scanner in the lexer that consumes consecutive digits/letters into a single token |
-| Ensuring correct operator precedence during parsing and conversion | Used explicit precedence levels in both recursive-descent parser and Shunting-yard algorithm; `^` right-associative, others left |
-| Building a parse tree that accurately reflects expression hierarchy | Designed tree nodes with `value`, `left`, and `right` pointers; recursive construction mirrors grammar recursion |
-| Providing clear error messages for syntax issues | Added context tracking (position, expected token) in parser; errors include snippet of input and suggested fix |
-| Managing stack operations in postfix conversion without overflow | Used `std::stack` with size checks; validated expression balance before conversion to prevent runtime errors |
-| Keeping output readable for educational purposes | Added phase separators, indentation for tree traversal, and labeled sections for tokens/parse/postfix output |
+| `compiler.cpp` | Reads input, calls validation and lexical output, builds the parse tree, writes DOT, and prints postfix output. |
+| `lexical_analyzer.cpp` / `.h` | Character checks, keyword and token classification, and lexical output. |
+| `syntax_analyzer.cpp` / `.h` | Expression check, recursive-descent tree construction, DOT traversal, and postfix conversion. |
 
-## 📈 What I Learned
+## Current scope
 
-- Implementing core compiler theory concepts (tokenization, parsing, intermediate code generation) in practical C++
-- Designing recursive-descent parsers that directly encode formal grammar rules into function calls
-- Applying the Shunting-yard algorithm to handle operator precedence and associativity correctly
-- Structuring multi-file C++ projects with clear separation of concerns and minimal coupling
-- Building educational tools that balance correctness with transparency — showing intermediate steps for learning
-- Debugging compiler pipelines by tracing token streams and tree structures before final output
+This repository is intentionally small, and its implementation does not support every feature suggested by a full compiler pipeline:
 
-## 🤝 Contributing
+- The expression validator and parser do not share a complete formal grammar, so some inputs may be accepted and then parsed incorrectly.
+- The parser has routines for statement forms such as `if`, `while`, `for`, blocks, and assignment, but the main program’s input check and output path are primarily expression-oriented.
+- The postfix converter processes characters rather than token objects; multi-character identifiers and numeric literals are therefore not preserved as single operands.
+- The code does not generate machine code or execute the parsed program. The DOT file is a tree description, not an image unless rendered separately with Graphviz.
+- Error handling and memory cleanup are minimal, and this is not hardened for arbitrary or malformed input.
 
-Contributions are welcome! To get started:
+These constraints make the project useful for tracing the basic ideas—classification, precedence, recursive parsing, and tree output—while leaving clear paths for improvement.
 
-1. Fork the repo and create your feature branch:  
-   `git checkout -b feature/AmazingFeature`
-2. Commit your changes:  
-   `git commit -am 'Add some AmazingFeature'`
-3. Push to the branch:  
-   `git push origin feature/AmazingFeature`
-4. Open a Pull Request with a clear description of your changes
+## Built with
 
-**Guidelines**:
-- Follow modern C++ style (RAII, `const` correctness, meaningful variable names)
-- Add comments for complex parsing logic or tree traversal algorithms
-- Test with edge cases: empty input, deeply nested parentheses, invalid operators
-- Preserve the educational output format unless enhancing clarity
+**Language:** C++17<br />
+**Libraries:** C++ standard library<br />
+**Build:** `g++` or `clang++`<br />
+**Optional visualization:** Graphviz for rendering `parse_tree.dot`
+
+---
+
+<div align="center">
+
+**Phases of Compiler** · A small, inspectable walk through expression processing.
+
+</div>
